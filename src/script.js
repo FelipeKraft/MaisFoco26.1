@@ -223,8 +223,14 @@ function copiarPix() {
     document.body.removeChild(ta); showToast('Chave PIX copiada');
   });
 }
-function assistirAD() { window.open('https://www.youtube.com/watch?v=xvFZjo5PgG0','_blank'); }
-
+function assistirAD() {
+  const sorteio = Math.floor(Math.random() * 1000) + 1; // 1 a 100
+  if (sorteio === 67) {
+    window.open('https://www.youtube.com/watch?v=xvFZjo5PgG0', '_blank');
+  } else {
+    showToast('Não temos anúncios disponíveis no momento');
+  }
+}
 // ── STARS BACKGROUND ──
 function initStars() {
   const overlay = document.getElementById('stars-overlay');
