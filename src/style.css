@@ -291,3 +291,53 @@ body.dark .add-reward-btn svg, body.dark .pix-btn svg { stroke: #06150c; }
 body.dark .nav-card:hover         { border-color: var(--accent); box-shadow: 0 6px 20px rgba(34,192,100,0.1); }
 body.dark .reward-item:hover { border-color: var(--accent); }
 body.dark .inp:focus         { border-color: var(--accent); }
+
+/* ── CONSTELAÇÕES ── */
+.sky { position: relative; width: 100%; height: 340px; border-radius: var(--r); overflow: hidden; margin-bottom: 8px; border: 1px solid rgba(34,192,100,0.15); background: radial-gradient(ellipse 80% 60% at 30% 20%, rgba(34,192,100,0.14) 0%, transparent 70%), #071210; }
+.sky-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.sky-lines line { stroke: rgba(255,230,128,0.55); stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.sky-empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px; color: rgba(255,255,255,0.45); font-size: 12px; line-height: 1.7; pointer-events: none; }
+.sky-empty strong { color: var(--green-bright); font-family: var(--mono); }
+.sky-hint { text-align: center; font-family: var(--mono); font-size: 10px; color: var(--ink3); letter-spacing: .5px; margin-bottom: 14px; }
+
+.star-node { position: absolute; width: 40px; height: 40px; transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; z-index: 1; }
+.star-node svg { width: 20px; height: 20px; fill: #65e099; stroke: #65e099; stroke-width: 1; stroke-linejoin: round; filter: drop-shadow(0 0 6px rgba(194, 218, 167, 0.6)); transition: transform .15s; pointer-events: none; }
+.star-node span { position: absolute; top: 100%; margin-top: -4px; font-family: var(--mono); font-size: 10px; color: rgba(255,255,255,0.8); max-width: 84px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; pointer-events: none; }
+.star-node.dragging { cursor: grabbing; z-index: 2; }
+.star-node.dragging svg { transform: scale(1.3); }
+
+textarea.inp { resize: none; min-height: 84px; line-height: 1.5; }
+.conn-wrap { display: flex; flex-direction: column; gap: 8px; }
+.conn-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.conn-chip { background: var(--bg2); border: 1px solid var(--border); border-radius: 50px; padding: 6px 12px; font-family: var(--body); font-size: 12px; color: var(--ink2); cursor: pointer; transition: all .2s; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.conn-chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+body.dark .conn-chip.on { color: #06150c; }
+.btn-cancel.danger:hover { color: #c0392b; border-color: #c0392b; }
+.star-note { font-size: 11px; color: var(--ink3); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ── METAS DIÁRIAS ── */
+.goals-wrap { cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; }
+.topbar .goals-wrap { margin-left: auto; margin-right: 8px; }
+.goals-pill { transition: transform .15s; }
+.goals-wrap:active .goals-pill { transform: scale(.95); }
+.goals-pill svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2; fill: none; }
+.goal-badge { position: absolute; top: -6px; right: -4px; width: 17px; height: 17px; border-radius: 50%; background: #e74c3c; color: #fff; font-family: var(--mono); font-size: 11px; font-weight: 700; display: none; align-items: center; justify-content: center; box-shadow: 0 0 0 2px var(--bg); pointer-events: none; }
+.goal-badge.show { display: flex; animation: badge-pulse 1.6s ease-in-out infinite; }
+@keyframes badge-pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+.goal-item .reward-name { white-space: normal; overflow: visible; }
+.goal-item.ready { border-color: var(--accent); }
+.goal-item.claimed { opacity: .55; }
+.goal-sub { font-size: 11px; color: var(--ink3); margin-top: 2px; line-height: 1.4; }
+.goal-bar { height: 5px; border-radius: 3px; background: var(--bg2); margin-top: 8px; overflow: hidden; }
+.goal-bar i { display: block; height: 100%; background: var(--accent); border-radius: 3px; transition: width .3s; }
+.goal-btn { flex-shrink: 0; border: none; border-radius: var(--rs); padding: 9px 12px; font-family: var(--mono); font-size: 12px; font-weight: 500; background: var(--bg2); color: var(--ink3); cursor: default; transition: all .2s; }
+.goal-btn.ready { background: var(--accent); color: #fff; cursor: pointer; }
+.goal-btn.ready:hover { background: var(--accent2); transform: translateY(-1px); }
+body.dark .goal-btn.ready { color: #06150c; }
+#metas-reset { text-align: center; font-family: var(--mono); font-size: 11px; margin-top: 4px; }
+/* metas dentro do modal */
+.modal { max-height: 88vh; overflow-y: auto; }
+.modal .goal-item { padding: 12px; gap: 10px; }
+.modal .goal-item .reward-icon { display: none; }
+.modal .rewards-list { margin-bottom: 10px; }
+.modal .goal-item .reward-name { color: var(--ink); font-family: var(--body); font-size: 13px; }
