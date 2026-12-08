@@ -28,11 +28,11 @@
     <div class="hero-sub">Use o Pomodoro para acumular pontos e resgate recompensas personalizadas.</div>
   </div>
   <div class="nav-grid">
-    <div class="nav-card full" onclick="goPage('pg-rewards')">
+    <div class="nav-card full" onclick="goPage('pg-constelacao')">
       <div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
       <div>
-        <div class="nav-label">Minhas Recompensas</div>
-        <div class="nav-sub">Cadastre e resgate recompensas</div>
+        <div class="nav-label">Constelações</div>
+        <div class="nav-sub">Suas constelações de foco</div>
       </div>
       <div class="nav-arrow">&#8250;</div>
     </div>
@@ -42,10 +42,19 @@
       <div class="nav-sub">Timer de foco</div>
       <div class="nav-badge">+1 pts/min</div>
     </div>
-    <div class="nav-card" onclick="goPage('pg-sobre')">
+    <div class="nav-card" onclick="goPage('pg-rewards')">
+      <div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+      <div class="nav-label">Minhas Recompensas</div>
+      <div class="nav-sub">Cadastre e resgate</div>
+      <div class="nav-badge">3 max</div>
+    </div>
+    <div class="nav-card full" onclick="goPage('pg-sobre')">
       <div class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
-      <div class="nav-label">Sobre Nos</div>
-      <div class="nav-sub">O projeto +FOCO</div>
+      <div>
+        <div class="nav-label">Sobre Nos</div>
+        <div class="nav-sub">O projeto +FOCO</div>
+      </div>
+      <div class="nav-arrow">&#8250;</div>
     </div>
   </div>
   <div class="footer-bar">
@@ -66,6 +75,52 @@
     </div>
   </div>
 </div>
+
+<!-- ═══════════ CONSTELACAO ═══════════ -->
+
+<div class="page" id="pg-constelacao">
+  <div class="section-head">
+    <button class="back-btn" onclick="goPage('pg-home')"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <div class="section-title">Constelações</div>
+    <div style="width:36px"></div>
+  </div>
+  <div class="rule"></div>
+  <div class="rewards-header">
+    <div class="rewards-count" id="star-count">0 / 10</div>
+    <button class="add-reward-btn" onclick="openStarHelp()">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      Como usar?
+    </button>
+    <button class="add-reward-btn" id="star-add-btn" onclick="openStarForm(null)">
+      <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Nova
+    </button>
+  </div>
+  <!-- Formulário (criar / editar) -->
+  <div class="add-form" id="star-form">
+    <div class="form-label" id="star-form-label">Nova Estrela</div>
+    <input class="inp" id="star-title" placeholder="Título da estrela" maxlength="30">
+    <textarea class="inp" id="star-notes" placeholder="Observações (opcional)" maxlength="200"></textarea>
+    <div class="conn-wrap" id="star-conn-wrap">
+      <div class="form-label">Conectar com</div>
+      <div class="conn-list" id="star-conn-list"></div>
+    </div>
+    <div class="form-actions">
+      <button class="btn-confirm" onclick="saveStar()">Salvar</button>
+      <button class="btn-cancel danger" id="star-del-btn" onclick="deleteStar()">Excluir</button>
+      <button class="btn-cancel" onclick="closeStarForm()">Cancelar</button>
+    </div>
+  </div>
+  <!-- Céu -->
+  <div class="sky" id="sky">
+    <svg class="sky-lines" id="sky-lines" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+    <div class="sky-empty" id="sky-empty">Nenhuma estrela ainda. Clique em "+ Nova" para criar a primeira.</div>
+  </div>
+  <div class="sky-hint">Segure e arraste para mover · toque para editar</div>
+  <div class="rewards-list" id="stars-list"></div>
+  <div class="footer-bar" style="margin-top:auto;padding-top:10px;"><div class="footer-copy" style="margin:0 auto;">&#169; +Foco</div></div>
+</div>
+
 <!-- ═══════════ POMODORO SELECT ═══════════ -->
 <div class="page" id="pg-pomodoro">
   <div class="section-head">
@@ -92,7 +147,7 @@
       <div class="pomo-hint">min foco / descanso</div>
     </div>
   </div>
-  <div class="info-strip">Ganhe <strong>+1 ponto</strong> a cada minuto completo de trabalho focado.</div>
+  <div class="info-strip">Ganhe <strong> +1 ponto</strong> a cada minuto completo de trabalho focado. A aba de Constelações permite organizar o que foi ou será produzido/estudado nos relógios.</div>
   <div class="footer-bar" style="margin-top:auto;padding-top:20px;"><div class="footer-copy" style="margin:0 auto;">&#169; +Foco</div></div>
 </div>
 <!-- ═══════════ TIMER ACTIVE ═══════════ -->
@@ -189,7 +244,7 @@
     <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
     Assistir anúncio para apoiar
   </button>
-  <div class="info-strip">Seu apoio ajuda a manter o +FOCO gratuito e em constante evolução. Obrigado! &#9829;</div>
+  <div class="info-strip">Seu apoio ajuda a manter o +FOCO em constante evolução. Obrigado! &#9829;</div>
   <div class="footer-bar" style="margin-top:auto;padding-top:20px;"><div class="footer-copy" style="margin:0 auto;">&#169; +Foco</div></div>
 </div>
 <!-- ═══════════ SOBRE ═══════════ -->
